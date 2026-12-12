@@ -12,14 +12,21 @@ export interface SatsuProps {
    * pages outside them (an app behind a login) send nothing. Default: all.
    */
   trackPaths?: string;
+  /**
+   * Path prefixes (or "*" globs within one segment) the browser never reports,
+   * e.g. ["/cancel", "/share/*"]; same rule as the dashboard's excluded paths.
+   */
+  excludePaths?: string[];
 }
 
-export function Satsu({ site, debug, trackPaths }: SatsuProps): null {
+export function Satsu({ site, debug, trackPaths, excludePaths }: SatsuProps): null {
   const id = site || (import.meta as { env?: Record<string, string> }).env?.VITE_SATSU_SITE;
+  const skip = excludePaths?.join(",");
   useEffect(() => {
     if (!id) return warnMissing();
-    if (resolveMode(id, debug) === "live") inject(id, trackPaths);
-  }, [id, debug, trackPaths]);
+    const list = skip ? skip.split(",") : undefined;
+    if (resolveMode(id, debug, list) === "live") inject(id, trackPaths, list);
+  }, [id, debug, trackPaths, skip]);
   return null;
 }
 

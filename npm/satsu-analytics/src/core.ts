@@ -13,6 +13,26 @@ export const state: { mode: Mode; queue: [string, Props | undefined][]; timer?: 
   queue: [],
 };
 
+/**
+ * Same rule as the tracker's data-exclude-paths (and internal/redact.Excluder):
+ * prefix on a "/" boundary, "*" within one segment, "/" only the root.
+ */
+export const isExcluded = (patterns: string[] | undefined, path: string): boolean =>
+  !!patterns?.some((raw) => {
+    const p = raw.trim();
+    return (
+      !!p &&
+      RegExp(
+        "^" +
+          p
+            .replace(/(.)\/+$/, "$1")
+            .replace(/[.+?^$()[\]{}|\\]/g, "\\$&")
+            .replace(/\*/g, "[^/]*") +
+          (p === "/" ? "$" : "(/|$)"),
+      ).test(path)
+    );
+  });
+
 const LOCAL = /^(localhost|0\.0\.0\.0|127(\.\d{1,3}){3}|\[?::1\]?|.*\.local)$/i;
 
 export const isLocalHost = (host: string): boolean => LOCAL.test(host);
@@ -35,12 +55,12 @@ export const devPing = (site: string): void => {
   fetch(`${TRACKER_ORIGIN}/e`, { method: "POST", body, keepalive: true }).catch(() => {});
 };
 
-/** Sets the mode for this page; returns it so callers know whether to load the tracker. */
-export const resolveMode = (site: string, debug?: boolean): Mode => {
+/** Sets the mode for this page; an excluded page never pings; returns it so callers know whether to load the tracker. */
+export const resolveMode = (site: string, debug?: boolean, excludePaths?: string[]): Mode => {
   const local = isLocalHost(location.hostname);
   state.mode = debug ? "debug" : local ? "local" : "live";
   if (debug) console.info("[satsu] debug: tracker not loaded", { site, local });
-  else if (local) devPing(site);
+  else if (local && !isExcluded(excludePaths, location.pathname)) devPing(site);
   return state.mode;
 };
 
@@ -52,13 +72,15 @@ export const flush = (): void => {
 };
 
 /** Injects the hosted tracker exactly once (plain React/Vite path). */
-export const inject = (site: string, trackPaths?: string): void => {
+export const inject = (site: string, trackPaths?: string, excludePaths?: string[]): void => {
   if (document.querySelector(`script[src="${TRACKER_SRC}"]`)) return;
   const s = document.createElement("script");
   s.defer = true;
   s.src = TRACKER_SRC;
   s.dataset.site = site;
   if (trackPaths) s.dataset.trackPaths = trackPaths;
+  const skip = excludePaths?.map((p) => p.trim()).filter(Boolean).join(",");
+  if (skip) s.dataset.excludePaths = skip;
   s.onload = flush;
   document.head.append(s);
 };

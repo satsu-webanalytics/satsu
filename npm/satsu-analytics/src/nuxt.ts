@@ -11,12 +11,14 @@ interface NuxtLike {
 export interface SatsuNuxtOptions {
   site?: string;
   debug?: boolean;
+  excludePaths?: string[];
 }
 
 export default function satsuModule(options: SatsuNuxtOptions, nuxt: NuxtLike): void {
   const pub = nuxt.options.runtimeConfig.public;
   pub.satsuSite = options.site ?? pub.satsuSite ?? "";
   pub.satsuDebug = options.debug ?? false;
+  pub.satsuExcludePaths = options.excludePaths ?? [];
   const plugin = fileURLToPath(new URL("./nuxt-plugin.client.js", import.meta.url));
   if (!nuxt.options.plugins.includes(plugin)) nuxt.options.plugins.push(plugin);
 }

@@ -2,14 +2,15 @@
 interface Props {
   site?: string;
   debug?: boolean;
+  excludePaths?: string[];
 }
-const { site = import.meta.env.PUBLIC_SATSU_SITE, debug = false } = Astro.props;
+const { site = import.meta.env.PUBLIC_SATSU_SITE, debug = false, excludePaths } = Astro.props;
 ---
 
-<div hidden data-satsu-site={site} data-satsu-debug={debug ? "1" : undefined}></div>
+<div hidden data-satsu-site={site} data-satsu-debug={debug ? "1" : undefined} data-satsu-exclude={excludePaths?.join(",") || undefined}></div>
 
 <script>
   import { start } from "satsu-analytics/dom";
   const el = document.querySelector<HTMLElement>("[data-satsu-site]");
-  start(el?.dataset.satsuSite, el?.dataset.satsuDebug === "1");
+  start(el?.dataset.satsuSite, el?.dataset.satsuDebug === "1", undefined, el?.dataset.satsuExclude?.split(","));
 </script>

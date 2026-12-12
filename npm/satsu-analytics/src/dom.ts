@@ -1,9 +1,9 @@
 import { inject, resolveMode, warnMissing } from "./core";
 
 /** Framework-free entry used by the Vue, Astro, Svelte and Remix components. */
-export function start(site: string | undefined, debug?: boolean, trackPaths?: string): void {
+export function start(site: string | undefined, debug?: boolean, trackPaths?: string, excludePaths?: string[]): void {
   if (!site) return warnMissing();
-  if (resolveMode(site, debug) === "live") inject(site, trackPaths);
+  if (resolveMode(site, debug, excludePaths) === "live") inject(site, trackPaths, excludePaths);
 }
 
 /** Vite-style public variable; bundlers inline it at build time. */

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "pro.satsu/analytics",
+  "title": "Satsu Analytics",
+  "description": "Cookieless web analytics for your sites: traffic, AI referrals, goals and uptime, privacy-first",
+  "websiteUrl": "https://satsu.pro/docs/mcp",
+  "repository": {
+    "url": "https://github.com/satsu-webanalytics/satsu",
+    "source": "github",
+    "subfolder": "npm/satsu-analytics"
+  },
+  "version": "0.3.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "satsu-analytics",
+      "version": "0.3.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,22 @@
 {
   "name": "satsu-analytics",
-  "version": "0.2.0",
-  "description": "Satsu analytics components, typed custom events, setup CLI and MCP server for React, Next.js, Vue/Nuxt, Astro, SvelteKit and Remix",
-  "keywords": ["analytics", "privacy", "cookieless", "mcp"],
+  "version": "0.3.0",
+  "mcpName": "pro.satsu/analytics",
+  "description": "Cookieless, privacy-first analytics for React, Next.js, Vue/Nuxt, Astro, SvelteKit and Remix, with a setup CLI and an MCP server for Claude and Cursor",
+  "keywords": [
+    "analytics",
+    "privacy analytics",
+    "cookieless analytics",
+    "gdpr analytics",
+    "google analytics alternative",
+    "plausible alternative",
+    "next.js analytics",
+    "react analytics",
+    "mcp",
+    "mcp server",
+    "claude",
+    "cursor"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -111,6 +125,8 @@
     }
   },
   "devDependencies": {
+    "@clack/prompts": "^1.8.1",
+    "@modelcontextprotocol/sdk": "^1.29.0",
     "@size-limit/preset-small-lib": "^12.0.0",
     "@types/node": "^22.20.0",
     "@types/react": "^19.0.0",
@@ -124,11 +140,7 @@
     "tsup": "^8.5.0",
     "typescript": "^5.8.0",
     "vitest": "^3.1.0",
-    "vue": "^3.5.0"
-  },
-  "dependencies": {
-    "@clack/prompts": "^1.8.1",
-    "@modelcontextprotocol/sdk": "^1.29.0",
+    "vue": "^3.5.0",
     "zod": "^3.25.76"
   }
 }
